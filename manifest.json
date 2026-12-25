@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Reel Brake",
+  "version": "0.1.0",
+  "description": "Instagram Reels gets worse, in funny stages, after the number of reels you picked. Nothing leaves your browser.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["logic.js", "packs.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["overlay.css"],
+      "matches": ["https://www.instagram.com/*"],
+      "use_dynamic_url": true
+    }
+  ]
+}

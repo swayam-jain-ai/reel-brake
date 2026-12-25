@@ -1,0 +1,23 @@
+/* Reel Brake: stage filters on Instagram's own videos (overlay styles are in overlay.css, inside a shadow root).
+   CSS filters don't add up across rules, so each stage restates the whole chain. */
+html.rb-stage-1 video,
+html.rb-stage-2 video {
+  filter: blur(2.5px) saturate(0.45) contrast(0.9);
+  transition: filter 0.9s ease;
+}
+html.rb-stage-3 video,
+html.rb-stage-4 video {
+  filter: blur(2.5px) saturate(0.45) contrast(0.9) grayscale(1);
+  transition: filter 0.9s ease;
+}
+
+/* Train rumble (stage 2). Shakes the page, not the overlay. */
+html.rb-shake body { animation: rb-shake 0.12s linear infinite; }
+@keyframes rb-shake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(1.5px, -1px); }
+  75% { transform: translate(-1.5px, 1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.rb-shake body { animation: none; }
+}
